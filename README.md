@@ -12,6 +12,8 @@
 
 **[Download Tucky for Mac](https://github.com/desduvauchelle/tucky/releases/latest/download/Tucky-arm64.dmg)**
 
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
+
 macOS 14+, Apple Silicon (M1 or later). Open the DMG and drag Tucky into Applications.
 
 > Previously Echo Scribe. Existing data stays in place when upgrading; see
