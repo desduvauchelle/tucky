@@ -428,9 +428,13 @@
       "subtitle": "Le serveur MCP est l’application Tucky elle-même — rien à télécharger en plus. Cliquez sur Installer et Tucky s’enregistre auprès de la CLI de l’agent, ou copiez l’extrait pour le faire manuellement."
     },
     "snippets": {
+      "claudeDesktop": {
+        "title": "Claude Desktop",
+        "hint": "Pour l'app Claude sur votre Mac. Install ajoute Tucky aux réglages de Claude — puis quittez et rouvrez Claude."
+      },
       "claudeCode": {
         "title": "Claude Code",
-        "hint": "Installer exécute : claude mcp add (portée utilisateur)."
+        "hint": "Pour les développeurs qui utilisent Claude Code dans le terminal — nécessite la commande \"claude\". Vous utilisez plutôt l'app Claude ? Utilisez Claude Desktop ci-dessus."
       },
       "codex": {
         "title": "Codex CLI",

@@ -61,6 +61,16 @@ test("coding agents page lists permissions, toggles them, and shows install snip
   await expect(connect).toContainText("[mcp_servers.tucky]");
   await expect(connect).toContainText('"mcpServers"');
 
+  // Claude Desktop row installs by editing the app's config (separate agent id).
+  await connect
+    .getByText("Claude Desktop", { exact: true })
+    .locator("../..")
+    .getByRole("button", { name: "Install" })
+    .click();
+  await expect(
+    page.getByText("Connected to Claude Desktop. Quit and reopen Claude to start using Tucky."),
+  ).toBeVisible();
+
   // One-click install drives the backend and reports success in a toast.
   await connect
     .getByText("Claude Code", { exact: true })
@@ -73,7 +83,7 @@ test("coding agents page lists permissions, toggles them, and shows install snip
     installCalls
       .filter(({ cmd }) => cmd === "install_mcp_for_agent")
       .map(({ args }) => args),
-  ).toEqual([{ agent: "claude-code" }]);
+  ).toEqual([{ agent: "claude-desktop" }, { agent: "claude-code" }]);
 
   // Usage explainer with example prompts.
   const usage = page.getByRole("heading", { name: "How to use it" }).locator("..");

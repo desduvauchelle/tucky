@@ -1656,6 +1656,12 @@ function CodingAgentsPage() {
       >
         <div className="flex flex-col gap-3">
           <McpSnippet
+            title={t("codingAgents.snippets.claudeDesktop.title")}
+            hint={t("codingAgents.snippets.claudeDesktop.hint")}
+            text={snippets.claudeDesktopJson}
+            installAgent="claude-desktop"
+          />
+          <McpSnippet
             title={t("codingAgents.snippets.claudeCode.title")}
             hint={t("codingAgents.snippets.claudeCode.hint")}
             text={snippets.claudeCode}

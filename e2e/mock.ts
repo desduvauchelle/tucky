@@ -498,6 +498,8 @@ export async function installTauriMock(page: Page, scenario: Scenario = {}) {
         state.mcpPermissions[a.id] = !!a.enabled;
       },
       install_mcp_for_agent: (a) => {
+        if (a.agent === "claude-desktop")
+          return "Connected to Claude Desktop. Quit and reopen Claude to start using Tucky.";
         if (a.agent !== "claude-code" && a.agent !== "codex")
           throw new Error(`unknown agent: ${a.agent}`);
         return `Connected to ${a.agent === "codex" ? "Codex" : "Claude Code"}.`;

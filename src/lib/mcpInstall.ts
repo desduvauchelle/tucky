@@ -3,6 +3,8 @@
 // users paste into their terminals/configs are unit-testable.
 
 export type McpInstallSnippets = {
+  /** JSON block for claude_desktop_config.json (Claude desktop app). */
+  claudeDesktopJson: string;
   /** One-shot CLI command for Claude Code. */
   claudeCode: string;
   /** TOML block for ~/.codex/config.toml (OpenAI Codex CLI). */
@@ -12,21 +14,23 @@ export type McpInstallSnippets = {
 };
 
 export function mcpInstallSnippets(binaryPath: string): McpInstallSnippets {
+  const mcpServersJson = JSON.stringify(
+    {
+      mcpServers: {
+        "tucky": { command: binaryPath, args: ["--mcp"] },
+      },
+    },
+    null,
+    2,
+  );
   return {
+    claudeDesktopJson: mcpServersJson,
     claudeCode: `claude mcp add tucky -- "${binaryPath}" --mcp`,
     codexToml: [
       "[mcp_servers.tucky]",
       `command = "${binaryPath}"`,
       'args = ["--mcp"]',
     ].join("\n"),
-    genericJson: JSON.stringify(
-      {
-        mcpServers: {
-          "tucky": { command: binaryPath, args: ["--mcp"] },
-        },
-      },
-      null,
-      2,
-    ),
+    genericJson: mcpServersJson,
   };
 }

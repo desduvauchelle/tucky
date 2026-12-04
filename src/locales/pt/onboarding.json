@@ -50,9 +50,13 @@
   "mcpConnect": {
     "title": "Conecte sua IA (opcional)",
     "subtitle": "Permita que Claude, Codex, Cursor ou qualquer cliente compatível com MCP — incluindo o ChatGPT Desktop — leia e pesquise suas gravações e notas.",
+    "claudeDesktop": {
+      "title": "Claude Desktop",
+      "hint": "Para o app Claude no seu Mac. Install adiciona o Tucky às configurações do Claude — depois feche e reabra o Claude."
+    },
     "claudeCode": {
       "title": "Claude Code",
-      "hint": "Install executa: claude mcp add (escopo de usuário)."
+      "hint": "Para desenvolvedores que usam o Claude Code no terminal — exige o comando \"claude\" instalado. Usa o app Claude? Use o Claude Desktop acima."
     },
     "codex": {
       "title": "Codex CLI",

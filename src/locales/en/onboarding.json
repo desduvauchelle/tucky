@@ -62,9 +62,13 @@
   "mcpConnect": {
     "title": "Connect your AI (optional)",
     "subtitle": "Let Claude, Codex, Cursor, or any MCP-capable client — including ChatGPT Desktop — read and search your recordings and notes.",
+    "claudeDesktop": {
+      "title": "Claude Desktop",
+      "hint": "For the Claude app on your Mac. Install adds Tucky to Claude's settings — then quit and reopen Claude."
+    },
     "claudeCode": {
       "title": "Claude Code",
-      "hint": "Install runs: claude mcp add (user scope)."
+      "hint": "For developers using Claude Code in the terminal — needs the \"claude\" command installed. Using the Claude app instead? Use Claude Desktop above."
     },
     "codex": {
       "title": "Codex CLI",

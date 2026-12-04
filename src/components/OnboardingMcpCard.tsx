@@ -49,6 +49,12 @@ export default function OnboardingMcpCard() {
       </p>
       <div className="mt-3 flex flex-col gap-2">
         <McpRow
+          title={t("mcpConnect.claudeDesktop.title")}
+          hint={t("mcpConnect.claudeDesktop.hint")}
+          text={snippets.claudeDesktopJson}
+          installAgent="claude-desktop"
+        />
+        <McpRow
           title={t("mcpConnect.claudeCode.title")}
           hint={t("mcpConnect.claudeCode.hint")}
           text={snippets.claudeCode}

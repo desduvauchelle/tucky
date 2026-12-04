@@ -23,14 +23,32 @@ not the desktop app is running. Screen recording is forwarded to the running
 app and is an explicit opt-in.
 
 Settings → Coding Agents in the app shows the same install snippets as below
-with copy buttons — plus one-click **Install** buttons for Claude Code and
-Codex that run the agent's own CLI (`claude mcp add --scope user` /
+with copy buttons — plus one-click **Install** buttons for Claude Desktop (edits its
+config file), Claude Code and
+Codex. The last two run the agent's own CLI (`claude mcp add --scope user` /
 `codex mcp add`), resolving it via the user's login shell and common install
 locations.
 
 ## Connect an MCP client
 
-Claude Code:
+Claude Desktop (the Claude app): click **Install** on the Claude Desktop row in
+Settings → Coding Agents, then quit and reopen Claude. Or add this to
+`~/Library/Application Support/Claude/claude_desktop_config.json` yourself and
+restart Claude:
+
+```json
+{
+  "mcpServers": {
+    "tucky": {
+      "command": "/Applications/Tucky.app/Contents/MacOS/Tucky",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+Claude Code (requires the Claude Code CLI, `claude`, to be installed —
+otherwise the shell prints `command not found: claude`):
 
 ```bash
 claude mcp add tucky -- "/Applications/Tucky.app/Contents/MacOS/Tucky" --mcp

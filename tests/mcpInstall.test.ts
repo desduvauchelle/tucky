@@ -18,6 +18,13 @@ describe("mcpInstallSnippets", () => {
     expect(codexToml).toContain('args = ["--mcp"]');
   });
 
+  test("claude desktop snippet matches the generic mcpServers JSON", () => {
+    const { claudeDesktopJson, genericJson } = mcpInstallSnippets(APP_PATH);
+    expect(claudeDesktopJson).toBe(genericJson);
+    const parsed = JSON.parse(claudeDesktopJson);
+    expect(parsed.mcpServers.tucky).toEqual({ command: APP_PATH, args: ["--mcp"] });
+  });
+
   test("generic snippet is valid JSON in mcpServers shape", () => {
     const { genericJson } = mcpInstallSnippets(APP_PATH);
     const parsed = JSON.parse(genericJson) as {
